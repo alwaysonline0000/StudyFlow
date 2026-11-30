@@ -1,31 +1,21 @@
-# StudyFlow — Smart Demo (TAC 101 Assignment 7, Mock Product)
+# StudyFlow 2.1 — Start small. Get back on track.
+A static classroom prototype for task initiation, focus and recovery. Open `index.html` in a browser; keep all files together. No installation or API key required.
 
-## Start
-Open `index.html` in Chrome, Safari, or Firefox. No installation, server, account, API key, or internet connection required. Keep all files in this folder together.
+## Demo
+- Start mode: choose an example or enter a goal, select a barrier and energy level, and enter available minutes. Generate a first action, start/pause/reset the focus timer, make the task easier, or mark it done to reveal another action.
+- Focus mode: enter one action, choose your energy and available time, run the timer and mark the session complete.
+- Recovery mode: enter remaining workload and total available hours. The prototype shows any shortfall, suggested priority time budgets, and a first action. Try 8 hours of work with 6 available.
+- The original full study planner is available at `planner.html` and retains its existing scheduling and missed-day functionality.
+- `features.html` describes proposed pricing; no payment. `signup.html` simulates signup without storing or transmitting email.
 
-## Pages
-- `index.html`: Landing Page
-- `features.html`: Information Page (features and proposed pricing)
-- `demo.html`: Interactive natural-language-inspired planner
-- `signup.html`: Sign Up Page with email validation and confirmation (no email stored)
-
-## Live demo walkthrough
-1. Go to Live demo and choose the "Calculus midterm" example, or type your own request.
-2. Select a future deadline, total hours, and available hours per day.
-3. Click "Generate my study plan" to see a keyword-based task breakdown and daily study sessions.
-4. Click "Complete" on a session; progress updates and remaining sessions are recalculated.
-5. Click "Missed day" on a session; that date is excluded and unfinished work is redistributed.
-6. Try a tight deadline with too few available hours; a capacity warning appears.
-7. Visit Sign up and submit a valid email; a confirmation appears, but nothing is saved or sent.
-
-## Honest prototype limitations
-This is a rule-based demonstration, NOT a ChatGPT-like AI model. It recognizes common English and Chinese keywords for exams, programming, writing, and presentations. It offers template steps rather than dynamically reasoning about course material. It does not connect to any backend or store signup emails. The planner stores its demo state in the browser's localStorage (if permitted). Completion is tracked in study hours; a session can be completed or missed, then remaining hours are replanned. Daily capacity is shared across the single current study goal; multiple concurrent goals are not supported in this version.
+## Limits
+Rule-based English templates, not an AI model. One active execution goal, locally saved if browser storage is available. Timer is not persisted across reloads. Recovery budgets are estimates, not automatic estimates of actual task completion; update inputs and regenerate as circumstances change. Sessions end after the template sequence; the prompts are not verified course milestones. No accounts, backend, analytics, or payments. The premium features are proposals.
 
 ## Deployment
-This static site is compatible with GitHub Pages. Upload all HTML, CSS, and JS files to the repository root and enable GitHub Pages (Deploy from branch, main, root). No secrets are needed. Confirm your professor's submission format in Brightspace.
+Upload the files (not the enclosing folder) to the GitHub repository root. GitHub Pages can serve the static site from main/root. Retain a backup of the previous release.
 
 ## Credits
-StudyFlow concept: Zihao Cai and Yijin Wu (Assignment 6). Prototype developed with AI coding assistance; disclose AI assistance according to course rules.
+StudyFlow concept: Zihao Cai and Yijin Wu. Prototype revised with AI coding assistance; disclose according to course requirements.
 
-## V4 personalization changes
-The demo now detects subject (including Physics, Calculus, C++, Python), chapter count (e.g. 5 chapters), and selected weak topics. It creates chapter-specific tasks and attaches those tasks to daily sessions instead of repeating the user's entire prompt. It still uses deterministic rules and cannot truly reason like ChatGPT.
+## Nov. 30 test status
+Core mode switching, timer, one-minute step, completion, recovery shortfall, zero availability and mobile width passed isolated Chromium tests with inline source. Direct browser navigation was blocked in the test environment; multi-page links, storage persistence, original planner and deployment need live verification.
